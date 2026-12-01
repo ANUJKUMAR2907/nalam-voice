@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nalam Voice — Virudhunagar Rural PHC Voice Booking Assistant</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --blue-deep: #1E40AF;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --green: #15803D;
+      --green-soft: #F0FDF4;
+      --green-border: #BBF7D0;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background: linear-gradient(180deg, #F1F5F9 0%, #F8FAFC 220px);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      border-top: 3px solid var(--blue-deep);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1E40AF 0%, #0D9488 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(30, 64, 175, 0.22);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, button, input {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .lang-select {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .btn-primary {
+      background-color: var(--blue-deep);
+      color: #FFFFFF;
+      border-color: var(--blue-deep);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .btn-teal:hover {
+      opacity: 0.92;
+    }
+
+    /* Priority-0 Emergency Banner */
+    .emergency-banner {
+      display: none;
+      max-width: 1280px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+
+    .emergency-banner.active {
+      display: block;
+    }
+
+    .emergency-inner {
+      background-color: var(--red-soft);
+      border: 2px solid var(--red-border);
+      color: var(--red);
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .emergency-badge {
+      background-color: var(--red);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .emergency-badge:hover {
+      opacity: 0.92;
+    }
+
+    /* Two-Column Workspace */
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 24px 48px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* 3-Step Visual Progress Bar */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-page);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .step.active {
+      background-color: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-deep);
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.12);
+    }
+
+    .step.done {
+      background-color: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.35); }
+      70% { box-shadow: 0 0 0 18px rgba(13, 148, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Voice Console Stage */
+    .voice-stage {
+      background: radial-gradient(circle at 50% 25%, #EFF6FF 0%, #F8FAFC 75%);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .voice-state-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      margin-bottom: 10px;
+    }
+
+    .mic-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 0 0 8px var(--blue-soft), 0 8px 18px rgba(30, 64, 175, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      margin: 8px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mic-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 10px var(--blue-soft), 0 10px 22px rgba(30, 64, 175, 0.3);
+    }
+
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      animation: micPulse 1.5s infinite;
+      transform: scale(1.06);
+    }
+
+    .hero-prompt {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Conversation Transcript Box */
+    .chat-box {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      animation: fadeSlideUp 0.18s ease-out;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background-color: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-bottom-right-radius: 4px;
+      color: var(--blue-deep);
+      font-weight: 500;
+    }
+
+    .msg.warn {
+      align-self: flex-start;
+      background-color: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .msg.danger {
+      align-self: flex-start;
+      background-color: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .replay-btn {
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .replay-btn:hover {
+      background-color: var(--blue-soft);
+      color: var(--blue-deep);
+    }
+
+    /* Input Row & Quick Simulation Chips */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .text-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+    }
+
+    .text-input:focus {
+      outline: 2px solid var(--blue-border);
+      border-color: var(--blue-deep);
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background-color: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-deep);
+    }
+
+    .chip.warn {
+      border-color: var(--amber-border);
+      background-color: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .chip.danger {
+      border-color: var(--red-border);
+      background-color: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Confirmed Appointment Pass & SMS Receipt */
+    .pass-card {
+      display: none;
+      margin-top: 18px;
+      background-color: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      color: var(--text-primary);
+    }
+
+    .pass-card.active {
+      display: block;
+    }
+
+    .pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .token-badge {
+      background-color: var(--green);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+    }
+
+    .sms-box {
+      margin-top: 12px;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--green-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .pass-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .qr-pass-layout {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .qr-pass-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .qr-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .qr-caption {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Right Column Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .summary-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .zero-key-note {
+      margin-top: 12px;
+      padding: 8px 10px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .phc-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background-color: var(--bg-page);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .phc-item:hover {
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .phc-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .phc-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--blue-deep);
+      margin-bottom: 8px;
+    }
+
+    .slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .slot-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .slot-pill:hover {
+      background-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .slot-pill.booked {
+      background-color: var(--bg-muted);
+      color: var(--text-muted);
+      border-color: var(--border);
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .slot-pill.booked:hover {
+      background-color: var(--bg-muted);
+      color: var(--text-muted);
+    }
+
+    .queue-item {
+      border: 1px solid var(--amber-border);
+      background-color: var(--amber-soft);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .queue-item.resolved {
+      border-color: var(--green-border);
+      background-color: var(--green-soft);
+    }
+
+    body.high-contrast {
+      --bg-page: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-muted: #334155;
+      --border: #475569;
+      --border-strong: #94A3B8;
+      --text-primary: #F8FAFC;
+      --text-secondary: #E2E8F0;
+      --text-muted: #CBD5E1;
+      background: #0F172A;
+      font-size: 17px;
+    }
+
+    body.high-contrast .topbar {
+      background-color: #1E293B;
+    }
+
+    body.high-contrast .voice-stage {
+      background: #0F172A;
+      border-color: #475569;
+    }
+
+    body.high-contrast .hero-prompt {
+      font-size: 19px;
+    }
+
+    .reminder-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg-page);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    @media print {
+      .topbar, .controls, .input-row, .presets, .preset-label, aside {
+        display: none !important;
+      }
+      .container {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">NV</div>
+      <div>
+        <div class="brand-title" id="uiTitle">Nalam Voice — PHC Appointment Assistant</div>
+        <div class="brand-sub" id="uiSubtitle">Virudhunagar District Rural Primary Health Centres</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="langSelect" class="lang-select" onchange="handleLanguageChange()" aria-label="Language">
+        <option value="en-IN" selected>English</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="ml-IN">മലയാളം (Malayalam)</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+      </select>
+      <button type="button" class="btn" onclick="toggleHighContrast()" id="btnContrast" title="High Contrast & Large Text">A+ Contrast</button>
+      <button type="button" class="btn" onclick="resetSession()" id="btnReset">Reset</button>
+    </div>
+  </header>
+
+  <!-- Priority-0 Emergency 108 Banner -->
+  <div id="emergencyBanner" class="emergency-banner" role="alert">
+    <div class="emergency-inner">
+      <div>
+        <strong id="emgTitle">URGENT MEDICAL ALERT — DO NOT WAIT FOR A CLINIC SLOT</strong>
+        <p id="emgDesc" style="font-size: 14px; margin-top: 4px;">
+          உடனடியாக 108 ஆம்புலன்ஸை அழைக்கவும் அல்லது அருகிலுள்ள அரசு மருத்துவமனைக்குச் செல்லவும். (Call 108 immediately and visit the nearest health facility.)
+        </p>
+        <div id="emgTriggerTag" style="font-size: 12px; font-weight: 700; margin-top: 6px;"></div>
+      </div>
+      <a href="tel:108" class="emergency-badge" id="emgCallLink">CALL 108 NOW</a>
+    </div>
+  </div>
+
+  <!-- Main Two-Column Workspace -->
+  <main class="container">
+    <!-- Left Column: 3-Turn Voice Booking Console -->
+    <section>
+      <div class="card">
+        <!-- 3-Step Visual Progress Bar -->
+        <div class="steps">
+          <div class="step active" id="step1">1. Need &amp; Day</div>
+          <div class="step" id="step2">2. Clinic &amp; Slot</div>
+          <div class="step" id="step3">3. Confirmation</div>
+        </div>
+
+        <!-- Tactile Voice Stage -->
+        <div class="voice-stage">
+          <span class="voice-state-pill" id="voiceStatePill">READY</span>
+          <button type="button" class="mic-btn" id="micBtn" onclick="toggleMic()" title="Tap to Speak" aria-label="Tap to Speak">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+          <div class="hero-prompt" id="heroPrompt">
+            வணக்கம்! உங்களுக்கு என்ன உடல்நலப் பிரச்சனை, எந்த நாள் மருத்துவரைப் பார்க்க வேண்டும்?
+          </div>
+        </div>
+
+        <!-- Live Transcript Chat Log -->
+        <div class="chat-box" id="chatBox" aria-live="polite"></div>
+
+        <!-- Text / Speech Fallback Input Row -->
+        <div class="input-row">
+          <input
+            type="text"
+            id="userInput"
+            class="text-input"
+            placeholder="தமிழ் அல்லது Tanglish-ல் பேசவும் / தட்டச்சு செய்யவும்..."
+            onkeydown="if (event.key === 'Enter') handleUserSubmit()"
+          />
+          <button type="button" class="btn btn-primary" onclick="handleUserSubmit()" id="btnSend">Send</button>
+        </div>
+
+        <!-- Quick Test Simulation Chips -->
+        <div class="preset-label" id="presetLabel">Quick Test Simulation (1-Click Scenarios):</div>
+        <div class="presets" id="presetContainer"></div>
+
+        <!-- Green Confirmed Appointment Pass & Keypad SMS Receipt -->
+        <div id="passCard" class="pass-card">
+          <div class="pass-header">
+            <strong style="color: var(--green); font-size: 16px;" id="passHeading">✓ Appointment Confirmed</strong>
+            <span class="token-badge" id="passToken">VR-104</span>
+          </div>
+          <div class="qr-pass-layout">
+            <div class="qr-pass-info">
+              <div id="passDetails" style="font-size: 14px;"></div>
+              <div class="sms-box" id="smsReceipt"></div>
+            </div>
+            <div class="qr-box" id="qrBox" aria-label="Offline QR Pass"></div>
+          </div>
+          <div class="pass-actions">
+            <button type="button" class="btn btn-primary" onclick="printSlip()">Print Slip</button>
+            <button type="button" class="btn btn-teal" onclick="simulateDeskScan()" id="btnDeskScan">Simulate PHC Desk Scan</button>
+            <button type="button" class="btn" onclick="triggerReschedule()">Change Time</button>
+            <button type="button" class="btn" onclick="triggerCancel()">Cancel Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Telemetry, 4-PHC Slots & Staff Desk Queue -->
+    <aside>
+      <!-- Live Booking Summary -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="summaryCardTitle">Live Booking Summary</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--teal);" id="statusTag">IDLE</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-label" id="lblReason">Health Need</div>
+            <div class="summary-val" id="valReason">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label" id="lblClinic">Selected PHC</div>
+            <div class="summary-val" id="valClinic">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label" id="lblSlot">Date &amp; Slot</div>
+            <div class="summary-val" id="valSlot">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label" id="lblToken">Booking Ref</div>
+            <div class="summary-val" id="valToken">—</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label" id="lblSession">Session &amp; Dialect</div>
+            <div class="summary-val" id="valSessionMeta" style="font-size: 12px;">SES-1001 • ta-IN</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label" id="lblSafety">Retries / 108 Flag</div>
+            <div class="summary-val" id="valSafetyMeta" style="font-size: 12px;">0 retries • false</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Virudhunagar PHCs Live Schedule -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="phcCardTitle">Virudhunagar PHC Live Slots</span>
+          <span style="font-size: 12px; color: var(--text-muted);">Tap slot to select</span>
+        </div>
+        <div id="phcSlotsContainer"></div>
+      </div>
+
+      <!-- Staff Booking Desk Queue (2-Strike Fallback) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="deskCardTitle">Staff Booking Desk Queue (2-Strike Fallback)</span>
+        </div>
+        <div id="staffDeskList">
+          <p style="font-size: 13px; color: var(--text-muted);">
+            No fallback requests yet. Two unclear turns route here automatically.
+          </p>
+        </div>
+      </div>
+
+      <!-- Medication & Follow-Up Reminders (Offline Saved) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="medCardTitle">Medication &amp; Follow-Up Reminders</span>
+        </div>
+        <div class="input-row" style="margin-bottom: 8px;">
+          <input type="text" id="medInput" class="text-input" placeholder="e.g. BP Tablet 8:00 AM / 3-day follow-up" onkeydown="if (event.key === 'Enter') addMedReminder()" />
+          <button type="button" class="btn btn-teal" onclick="addMedReminder()">+ Add</button>
+        </div>
+        <div id="medReminderList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const I18N = {
+      "ta-IN": {
+        title: "நலம் குரல் — ஆரம்ப சுகாதார நிலைய முன்பதிவு",
+        subtitle: "விருதுநகர் மாவட்டம் • குரல் வழி மருத்துவ முன்பதிவு",
+        reset: "மீட்டமை",
+        step1: "1. தேவை & நாள்",
+        step2: "2. மையம் & நேரம்",
+        step3: "3. உறுதிப்படுத்தல்",
+        hero: "வணக்கம்! உங்களுக்கு என்ன உடல்நலப் பிரச்சனை, எந்த நாள் மருத்துவரைப் பார்க்க வேண்டும்?",
+        placeholder: "தமிழ் அல்லது Tanglish-ல் பேசவும் / தட்டச்சு செய்யவும்...",
+        send: "அனுப்பு",
+        presetLabel: "விரைவு சோதனை காட்சிகள் (1-Click Simulation):",
+        summaryTitle: "நேரடி முன்பதிவு விவரம்",
+        phcTitle: "விருதுநகர் PHC நேர அட்டவணை",
+        deskTitle: "பணியாளர் உதவி வரிசை (2-Strike Fallback)",
+        lblReason: "உடல்நலத் தேவை",
+        lblClinic: "சுகாதார நிலையம்",
+        lblSlot: "நாள் & நேரம்",
+        lblToken: "பதிவு எண்",
+        presets: [
+          { label: "1. Fever Tomorrow Morning", text: "வணக்கம், எனக்கு fever-க்கு நாளை காலை doctor பார்க்கணும்", type: "normal" },
+          { label: "2. M. Pudupatti 09:30 AM", text: "M. Pudupatti PHC காலை 09:30 AM slot சரி", type: "normal" },
+          { label: "3. Confirm Booking", text: "ஆமாம், confirm பண்ணிடுங்க", type: "normal" },
+          { label: "Missing Day Check", text: "எனக்கு BP checkup பண்ணணும்", type: "normal" },
+          { label: "Noisy / Unclear (Retry)", text: "[background noise unclear]", type: "warn" },
+          { label: "Chest Pain (108 Alert)", text: "எனக்கு நெஞ்சு வலி மற்றும் மூச்சு வாங்கல் இருக்கு", type: "danger" }
+        ]
+      },
+      "en-IN": {
+        title: "Nalam Voice — PHC Appointment Assistant",
+        subtitle: "Virudhunagar District Rural Primary Health Centres",
+        reset: "Reset",
+        step1: "1. Need & Day",
+        step2: "2. Clinic & Slot",
+        step3: "3. Confirmation",
+        hero: "Welcome! What health concern do you have, and which day would you like to visit?",
+        placeholder: "Speak or type your symptoms and preferred day...",
+        send: "Send",
+        presetLabel: "Quick Test Simulation (1-Click Scenarios):",
+        summaryTitle: "Live Booking Summary",
+        phcTitle: "Virudhunagar PHC Live Slots",
+        deskTitle: "Staff Booking Desk Queue (2-Strike Fallback)",
+        lblReason: "Health Need",
+        lblClinic: "Selected PHC",
+        lblSlot: "Date & Slot",
+        lblToken: "Booking Ref",
+        presets: [
+          { label: "1. Fever Tomorrow Morning", text: "Hello, I need to see a doctor for fever tomorrow morning", type: "normal" },
+          { label: "2. M. Pudupatti 09:30 AM", text: "M. Pudupatti PHC 09:30 AM slot works for me", type: "normal" },
+          { label: "3. Confirm Booking", text: "Yes, please confirm my appointment", type: "normal" },
+          { label: "Missing Day Check", text: "I need a BP checkup", type: "normal" },
+          { label: "Noisy / Unclear (Retry)", text: "[background noise unclear]", type: "warn" },
+          { label: "Chest Pain (108 Alert)", text: "I have chest pain and breathing trouble", type: "danger" }
+        ]
+      },
+      "hi-IN": {
+        title: "नलम वॉइस — प्राथमिक स्वास्थ्य केंद्र बुकिंग",
+        subtitle: "आवाज़-आधारित ग्रामीण स्वास्थ्य अपॉइंटमेंट सहायक",
+        reset: "रीसेट",
+        step1: "1. समस्या और दिन",
+        step2: "2. क्लिनिक और समय",
+        step3: "3. पुष्टि",
+        hero: "नमस्ते! आपको क्या स्वास्थ्य समस्या है और आप किस दिन डॉक्टर को दिखाना चाहते हैं?",
+        placeholder: "अपनी समस्या और समय बोलें या लिखें...",
+        send: "भेजें",
+        presetLabel: "त्वरित परीक्षण परिदृश्य:",
+        summaryTitle: "लाइव बुकिंग सारांश",
+        phcTitle: "PHC उपलब्ध समय",
+        deskTitle: "स्टाफ बुकिंग डेस्क कतार (2-Strike Fallback)",
+        lblReason: "स्वास्थ्य समस्या",
+        lblClinic: "चयनित PHC",
+        lblSlot: "दिन और समय",
+        lblToken: "बुकिंग नंबर",
+        presets: [
+          { label: "1. Fever Tomorrow Morning", text: "नमस्ते, मुझे कल सुबह fever के लिए doctor को दिखाना है", type: "normal" },
+          { label: "2. M. Pudupatti 09:30 AM", text: "M. Pudupatti PHC सुबह 09:30 AM slot ठीक है", type: "normal" },
+          { label: "3. Confirm Booking", text: "हाँ, confirm कर दीजिए", type: "normal" },
+          { label: "Missing Day Check", text: "मुझे BP checkup करवाना है", type: "normal" },
+          { label: "Noisy / Unclear (Retry)", text: "[background noise unclear]", type: "warn" },
+          { label: "Chest Pain (108 Alert)", text: "मुझे सीने में दर्द और सांस लेने में तकलीफ है", type: "danger" }
+        ]
+      },
+      "te-IN": {
+        title: "నలం వాయిస్ — PHC అపాయింట్‌మెంట్ అసిస్టెంట్",
+        subtitle: "గ్రామీణ ప్రాథమిక ఆరోగ్య కేంద్రం వాయిస్ బుకింగ్",
+        reset: "రీసెట్",
+        step1: "1. అవసరం & రోజు",
+        step2: "2. క్లినిక్ & సమయం",
+        step3: "3. నిర్ధారణ",
+        hero: "నమస్కారం! మీకు ఏ ఆరోగ్య సమస్య ఉంది, ఏ రోజు డాక్టర్‌ను కలవాలి?",
+        placeholder: "మీ సమస్య మరియు సమయాన్ని చెప్పండి లేదా టైప్ చేయండి...",
+        send: "పంపు",
+        presetLabel: "త్వరిత పరీక్ష దృశ్యాలు:",
+        summaryTitle: "లైవ్ బుకింగ్ వివరాలు",
+        phcTitle: "PHC అందుబాటులో ఉన్న సమయాలు",
+        deskTitle: "స్టాఫ్ బుకింగ్ డెస్క్ క్యూ (2-Strike Fallback)",
+        lblReason: "ఆరోగ్య సమస్య",
+        lblClinic: "ఎంచుకున్న PHC",
+        lblSlot: "తేదీ & సమయం",
+        lblToken: "బుకింగ్ నంబర్",
+        presets: [
+          { label: "1. Fever Tomorrow Morning", text: "నమస్కారం, నాకు రేపు ఉదయం fever కోసం doctor కావాలి", type: "normal" },
+          { label: "2. M. Pudupatti 09:30 AM", text: "M. Pudupatti PHC ఉదయం 09:30 AM slot సరే", type: "normal" },
+          { label: "3. Confirm Booking", text: "అవును, confirm చేయండి", type: "normal" },
+          { label: "Missing Day Check", text: "నాకు BP checkup కావాలి", type: "normal" },
+          { label: "Noisy / Unclear (Retry)", text: "[background noise unclear]", type: "warn" },
+          { label: "Chest Pain (108 Alert)", text: "నాకు ఛాతీ నొప్పి మరియు శ్వాస తీసుకోవడంలో ఇబ్బందిగా ఉంది", type: "danger" }
+        ]
+      },
+      "ml-IN": {
+        title: "നലം വോയ്സ് — PHC അപ്പോയിന്റ്മെന്റ് അസിസ്റ്റന്റ്",
+        subtitle: "ഗ്രാമീണ പ്രാഥമിക ആരോഗ്യ കേന്ദ്രം വോയ്സ് ബുക്കിംഗ്",
+        reset: "റീസെറ്റ്",
+        step1: "1. ആവശ്യം & ദിവസം",
+        step2: "2. ക്ലിനിക് & സമയം",
+        step3: "3. സ്ഥിരീകരണം",
+        hero: "നമസ്കാരം! നിങ്ങൾക്ക് എന്താണ് ആരോഗ്യപ്രശ്നം, ഏത് ദിവസമാണ് ഡോക്ടറെ കാണേണ്ടത്?",
+        placeholder: "നിങ്ങളുടെ പ്രശ്നവും സമയവും പറയുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക...",
+        send: "അയയ്ക്കുക",
+        presetLabel: "വേഗത്തിലുള്ള പരിശോധന സാഹചര്യങ്ങൾ:",
+        summaryTitle: "ലൈവ് ബുക്കിംഗ് വിവരങ്ങൾ",
+        phcTitle: "PHC ലഭ്യമായ സമയങ്ങൾ",
+        deskTitle: "സ്റ്റാഫ് ബുക്കിംഗ് ഡെസ്ക് ക്യൂ (2-Strike Fallback)",
+        lblReason: "ആരോഗ്യപ്രശ്നം",
+        lblClinic: "തിരഞ്ഞെടുത്ത PHC",
+        lblSlot: "ദിവസം & സമയം",
+        lblToken: "ബുക്കിംഗ് നമ്പർ",
+        presets: [
+          { label: "1. Fever Tomorrow Morning", text: "നമസ്കാരം, എനിക്ക് നാളെ രാവിലെ fever-ന് doctor-നെ കാണണം", type: "normal" },
+          { label: "2. M. Pudupatti 09:30 AM", text: "M. Pudupatti PHC രാവിലെ 09:30 AM slot ശരി", type: "normal" },
+          { label: "3. Confirm Booking", text: "അതെ, confirm ചെയ്യൂ", type: "normal" },
+          { label: "Missing Day Check", text: "എനിക്ക് BP checkup ചെയ്യണം", type: "normal" },
+          { label: "Noisy / Unclear (Retry)", text: "[background noise unclear]", type: "warn" },
+          { label: "Chest Pain (108 Alert)", text: "എനിക്ക് കടുത്ത നെഞ്ചുവേദനയും ശ്വാസംമുട്ടലും ഉണ്ട്", type: "danger" }
+        ]
+      },
+      "kn-IN": {
+        title: "ನಲಂ ವಾಯ್ಸ್ — PHC ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಸಹಾಯಕ",
+        subtitle: "ಗ್ರಾಮೀಣ ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ ಧ್ವನಿ ಬುಕಿಂಗ್",
+        reset: "ಮರುಹೊಂದಿಸಿ",
+        step1: "1. ಅಗತ್ಯ & ದಿನ",
+        step2: "2. ಕ್ಲಿನಿಕ್ & ಸಮಯ",
+        step3: "3. ದೃಢೀಕರಣ",
+        hero: "ನಮಸ್ಕಾರ! ನಿಮಗೆ ಯಾವ ಆರೋಗ್ಯ ಸಮಸ್ಯೆ ಇದೆ, ಯಾವ ದಿನ ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಬೇಕು?",
+        placeholder: "ನಿಮ್ಮ ಸಮಸ್ಯೆ ಮತ್ತು ಸಮಯವನ್ನು ಹೇಳಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ...",
+        send: "ಕಳುಹಿಸಿ",
+        presetLabel: "ತ್ವರಿತ ಪರೀಕ್ಷಾ ಸನ್ನಿವೇಶಗಳು:",
+        summaryTitle: "ಲೈವ್ ಬುಕಿಂಗ್ ವಿವರಗಳು",
+        phcTitle: "PHC ಲಭ್ಯವಿರುವ ಸಮಯಗಳು",
+        deskTitle: "ಸಿಬ್ಬಂದಿ ಬುಕಿಂಗ್ ಡೆಸ್ಕ್ ಸರತಿ (2-Strike Fallback)",
+        lblReason: "ಆರೋಗ್ಯ ಸಮಸ್ಯೆ",
+        lblClinic: "ಆಯ್ಕೆಮಾಡಿದ PHC",
+        lblSlot: "ದಿನ & ಸಮಯ",
+        lblToken: "ಬುಕಿಂಗ್ ಸಂಖ್ಯೆ",
+        presets: [
+          { label: "1. Fever Tomorrow Morning", text: "ನಮಸ್ಕಾರ, ನನಗೆ ನಾಳೆ ಬೆಳಿಗ್ಗೆ fever-ಗೆ doctor ನೋಡಬೇಕು", type: "normal" },
+          { label: "2. M. Pudupatti 09:30 AM", text: "M. Pudupatti PHC ಬೆಳಿಗ್ಗೆ 09:30 AM slot ಸರಿ", type: "normal" },
+          { label: "3. Confirm Booking", text: "ಹೌದು, confirm ಮಾಡಿ", type: "normal" },
+          { label: "Missing Day Check", text: "ನನಗೆ BP checkup ಮಾಡಬೇಕು", type: "normal" },
+          { label: "Noisy / Unclear (Retry)", text: "[background noise unclear]", type: "warn" },
+          { label: "Chest Pain (108 Alert)", text: "ನನಗೆ ತೀವ್ರ ಎದೆ ನೋವು ಮತ್ತು ಉಸಿರಾಟದ ತೊಂದರೆ ಇದೆ", type: "danger" }
+        ]
+      }
+    };
+
+    const INITIAL_PHCS = [
+      { name: "M. Pudupatti PHC", slots: ["09:30 AM", "10:30 AM", "04:00 PM"], booked: [] },
+      { name: "Watrap PHC", slots: ["10:00 AM", "11:30 AM", "03:30 PM"], booked: [] },
+      { name: "Srivilliputtur Rural PHC", slots: ["09:00 AM", "11:00 AM", "04:30 PM"], booked: [] },
+      { name: "Kariapatti PHC", slots: ["10:15 AM", "01:00 PM", "03:00 PM"], booked: [] }
+    ];
+
+    let state = {
+      session_id: "SES-1001",
+      lang: "en-IN",
+      language_dialect: "en-IN (English)",
+      turn: 1,
+      retry_count: 0,
+      emergency_flag: false,
+      symptom_or_reason: "",
+      date: "",
+      time_window: "",
+      phc_name: "M. Pudupatti PHC",
+      slot_time: "",
+      booking_id: "",
+      status: "IDLE",
+      phcs: JSON.parse(JSON.stringify(INITIAL_PHCS)),
+      staffQueue: []
+    };
+
+    let sessionCounter = 1001;
+    let bookingCounter = 104;
+    let recognition = null;
+    let isListening = false;
+
+    function setVoiceState(mode) {
+      const pill = document.getElementById("voiceStatePill");
+      const styles = {
+        READY: { text: "READY", bg: "var(--teal-soft)", color: "var(--teal)", border: "var(--teal-border)" },
+        LISTENING: { text: "LISTENING", bg: "var(--blue-soft)", color: "var(--blue-deep)", border: "var(--blue-border)" },
+        PROCESSING: { text: "PROCESSING", bg: "var(--blue-soft)", color: "var(--blue-deep)", border: "var(--blue-border)" },
+        SPEAKING: { text: "SPEAKING", bg: "var(--teal-soft)", color: "var(--teal)", border: "var(--teal-border)" },
+        CONFIRMING: { text: "CONFIRMING", bg: "var(--teal-soft)", color: "var(--teal)", border: "var(--teal-border)" },
+        ERROR_RETRY: { text: "ERROR / RETRY", bg: "var(--amber-soft)", color: "var(--amber)", border: "var(--amber-border)" },
+        EMERGENCY: { text: "EMERGENCY 108", bg: "var(--red-soft)", color: "var(--red)", border: "var(--red-border)" }
+      };
+      const cfg = styles[mode] || styles.READY;
+      pill.textContent = cfg.text;
+      pill.style.backgroundColor = cfg.bg;
+      pill.style.color = cfg.color;
+      pill.style.borderColor = cfg.border;
+    }
+
+    function playOfflineAudioFallback(text, isEmergency = false) {
+      const restoreState = () => {
+        if (state.emergency_flag) setVoiceState("EMERGENCY");
+        else if (state.status === "PENDING_CONFIRMATION") setVoiceState("CONFIRMING");
+        else if (state.retry_count > 0) setVoiceState("ERROR_RETRY");
+        else setVoiceState("READY");
+      };
+
+      const heroEl = document.getElementById("heroPrompt");
+      if (heroEl && text) {
+        heroEl.textContent = `🔊 ${text}`;
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        setVoiceState(isEmergency ? "EMERGENCY" : "SPEAKING");
+        setTimeout(restoreState, 600);
+        return;
+      }
+
+      try {
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = isEmergency
+          ? [880, 660, 880, 660]
+          : (state.status === "CONFIRMED" || state.status === "CHECKED_IN" ? [523.25, 659.25, 783.99] : [440, 523.25]);
+
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isEmergency ? "sawtooth" : "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.08, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.13);
+        });
+
+        setVoiceState(isEmergency ? "EMERGENCY" : "SPEAKING");
+        setTimeout(() => {
+          ctx.close().catch(() => {});
+          restoreState();
+        }, notes.length * 140 + 120);
+      } catch (_) {
+        restoreState();
+      }
+    }
+
+    function speakText(text) {
+      const restoreState = () => {
+        if (state.emergency_flag) setVoiceState("EMERGENCY");
+        else if (state.status === "PENDING_CONFIRMATION") setVoiceState("CONFIRMING");
+        else if (state.retry_count > 0) setVoiceState("ERROR_RETRY");
+        else setVoiceState("READY");
+      };
+
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        playOfflineAudioFallback(text, state.emergency_flag);
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const langPrefix = state.lang.split("-")[0];
+      const hasLocalVoice = voices.length === 0 || voices.some(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+
+      if (!hasLocalVoice) {
+        playOfflineAudioFallback(text, state.emergency_flag);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.lang;
+      utter.rate = 0.96;
+      setVoiceState(state.emergency_flag ? "EMERGENCY" : "SPEAKING");
+      utter.onend = restoreState;
+      utter.onerror = () => playOfflineAudioFallback(text, state.emergency_flag);
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        playOfflineAudioFallback(text, state.emergency_flag);
+      }
+    }
+
+    function addMessage(text, role = "assistant") {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+
+      const span = document.createElement("span");
+      span.textContent = text;
+      div.appendChild(span);
+
+      if (role === "assistant" || role === "warn" || role === "danger") {
+        const replayBtn = document.createElement("button");
+        replayBtn.type = "button";
+        replayBtn.className = "replay-btn";
+        replayBtn.textContent = "🔊 Replay";
+        replayBtn.onclick = () => speakText(text);
+        div.appendChild(replayBtn);
+      }
+
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function updateSteps() {
+      ["step1", "step2", "step3"].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        el.classList.remove("active", "done");
+        if (idx + 1 < state.turn || state.status === "CONFIRMED") {
+          el.classList.add("done");
+        } else if (idx + 1 === state.turn) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    function updateSummary() {
+      document.getElementById("valReason").textContent = state.symptom_or_reason || "—";
+      document.getElementById("valClinic").textContent = state.phc_name || "—";
+      const slotDisplay = state.date && state.slot_time
+        ? `${state.date} ${state.slot_time}`
+        : (state.date || state.slot_time || "—");
+      document.getElementById("valSlot").textContent = slotDisplay;
+      document.getElementById("valToken").textContent = state.booking_id || "—";
+      document.getElementById("valSessionMeta").textContent = `${state.session_id} • ${state.lang}`;
+      document.getElementById("valSafetyMeta").textContent = `${state.retry_count} retries • ${state.emergency_flag}`;
+      document.getElementById("statusTag").textContent = state.status;
+    }
+
+    function renderPhcSlots() {
+      const container = document.getElementById("phcSlotsContainer");
+      container.innerHTML = "";
+      state.phcs.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "phc-item";
+        const pills = p.slots.map(s => {
+          const isBooked = p.booked.includes(s);
+          if (isBooked) {
+            return `<span class="slot-pill booked">${s}</span>`;
+          }
+          return `<button type="button" class="slot-pill" onclick="selectPhcSlot('${p.name}', '${s}')">${s}</button>`;
+        }).join("");
+        div.innerHTML = `<div class="phc-name">${p.name}</div><div class="slot-pills">${pills}</div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function releaseBookedSlot() {
+      if (!state.phc_name || !state.slot_time) return;
+      const phcObj = state.phcs.find(p => p.name === state.phc_name);
+      if (phcObj) {
+        const idx = phcObj.booked.indexOf(state.slot_time);
+        if (idx !== -1) {
+          phcObj.booked.splice(idx, 1);
+          renderPhcSlots();
+        }
+      }
+    }
+
+    function selectPhcSlot(phcName, slotTime) {
+      if (state.emergency_flag) return;
+      if (state.status === "CONFIRMED") {
+        releaseBookedSlot();
+        state.booking_id = "";
+        document.getElementById("passCard").classList.remove("active");
+      }
+      state.phc_name = phcName;
+      state.slot_time = slotTime;
+      state.time_window = slotTime.includes("AM") ? "Morning" : "Evening";
+      if (!state.date) state.date = "Tomorrow";
+      if (!state.symptom_or_reason) state.symptom_or_reason = "General Checkup";
+      state.turn = 3;
+      state.status = "PENDING_CONFIRMATION";
+      setVoiceState("CONFIRMING");
+
+      const msg = state.lang === "ta-IN"
+        ? `${phcName}-இல் ${state.date} ${slotTime} தேர்வு செய்யப்பட்டது. உறுதிப்படுத்த 'Confirm' என்று கூறவும்.`
+        : `Selected ${state.date} ${slotTime} at ${phcName}. Please say 'Confirm' to lock this appointment.`;
+      addMessage(msg, "assistant");
+      speakText(msg);
+      updateSteps();
+      updateSummary();
+    }
+
+    function renderStaffQueue() {
+      const container = document.getElementById("staffDeskList");
+      if (state.staffQueue.length === 0) {
+        container.innerHTML = `<p style="font-size: 13px; color: var(--text-muted);">No fallback requests yet. Two unclear turns route here automatically.</p>`;
+        return;
+      }
+      container.innerHTML = state.staffQueue.map((item, idx) => `
+        <div class="queue-item ${item.resolved ? "resolved" : ""}">
+          <strong>${item.id} • ${item.resolved ? "Resolved (" + item.token + ")" : "Needs Staff Callback"}</strong><br/>
+          Snippet: "${item.snippet}"<br/>
+          PHC: ${item.phc} • retry_count: ${item.retries}<br/>
+          ${!item.resolved ? `<button type="button" class="btn btn-teal" style="margin-top: 8px; padding: 5px 10px; font-size: 12px;" onclick="assignStaffToken(${idx})">Assign Token</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function assignStaffToken(index) {
+      const item = state.staffQueue[index];
+      if (!item || item.resolved) return;
+      const token = `VR-${bookingCounter++}`;
+      item.resolved = true;
+      item.token = token;
+      state.booking_id = token;
+      state.phc_name = item.phc;
+      state.slot_time = "09:30 AM";
+      if (!state.date) state.date = "Tomorrow";
+      if (!state.symptom_or_reason) state.symptom_or_reason = "Staff Assisted Visit";
+      state.status = "CONFIRMED";
+
+      const phcObj = state.phcs.find(p => p.name === state.phc_name);
+      if (phcObj && !phcObj.booked.includes(state.slot_time)) {
+        phcObj.booked.push(state.slot_time);
+      }
+
+      renderPhcSlots();
+      renderStaffQueue();
+      updateSteps();
+      updateSummary();
+
+      const fullSlot = `${state.date} ${state.slot_time}`;
+      const passData = {
+        booking_id: token,
+        phc_name: state.phc_name,
+        date: state.date,
+        slot_time: state.slot_time,
+        symptom_or_reason: state.symptom_or_reason,
+        session_id: state.session_id,
+        checkedIn: false
+      };
+      renderPassCard(passData);
+      saveOfflinePass(passData);
+
+      const msg = state.lang === "ta-IN"
+        ? `பணியாளர் உதவி மூலம் முன்பதிவு உறுதியானது (${token}). ${state.phc_name}-க்கு வரவும்.`
+        : `Staff desk issued confirmed token ${token} for ${state.phc_name} at ${fullSlot}.`;
+      addMessage(msg, "assistant");
+      speakText(msg);
+    }
+
+    function handleLanguageChange() {
+      state.lang = document.getElementById("langSelect").value;
+      const langNames = {
+        "ta-IN": "ta-IN (Tamil + Tanglish)",
+        "en-IN": "en-IN (English)",
+        "hi-IN": "hi-IN (Hindi)",
+        "te-IN": "te-IN (Telugu)",
+        "ml-IN": "ml-IN (Malayalam)",
+        "kn-IN": "kn-IN (Kannada)"
+      };
+      state.language_dialect = langNames[state.lang] || state.lang;
+      const t = I18N[state.lang] || I18N["en-IN"];
+
+      document.getElementById("uiTitle").textContent = t.title;
+      document.getElementById("uiSubtitle").textContent = t.subtitle;
+      document.getElementById("btnReset").textContent = t.reset;
+      document.getElementById("step1").textContent = t.step1;
+      document.getElementById("step2").textContent = t.step2;
+      document.getElementById("step3").textContent = t.step3;
+      setVoiceState(state.emergency_flag ? "EMERGENCY" : "READY");
+      document.getElementById("heroPrompt").textContent = t.hero;
+      document.getElementById("userInput").placeholder = t.placeholder;
+      document.getElementById("btnSend").textContent = t.send;
+      document.getElementById("presetLabel").textContent = t.presetLabel;
+      document.getElementById("summaryCardTitle").textContent = t.summaryTitle;
+      document.getElementById("phcCardTitle").textContent = t.phcTitle;
+      document.getElementById("deskCardTitle").textContent = t.deskTitle;
+      document.getElementById("lblReason").textContent = t.lblReason;
+      document.getElementById("lblClinic").textContent = t.lblClinic;
+      document.getElementById("lblSlot").textContent = t.lblSlot;
+      document.getElementById("lblToken").textContent = t.lblToken;
+
+      const presetBox = document.getElementById("presetContainer");
+      presetBox.innerHTML = "";
+      t.presets.forEach(p => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (p.type === "warn" ? " warn" : p.type === "danger" ? " danger" : "");
+        b.textContent = p.label;
+        b.onclick = () => processTurn(p.text);
+        presetBox.appendChild(b);
+      });
+
+      document.getElementById("chatBox").innerHTML = "";
+      addMessage(t.hero, "assistant");
+      updateSummary();
+    }
+
+    // Zero-Dependency Offline QR Code Generator (Version 4-L, 33x33, Byte Mode, Mask 0)
+    function generateQrSvg(text) {
+      const N = 33;
+      const m = Array.from({ length: N }, () => Array(N).fill(null));
+      const res = Array.from({ length: N }, () => Array(N).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+            m[rr][cc] = dark ? 1 : 0;
+            res[rr][cc] = true;
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      // Alignment pattern at (26, 26)
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          m[26 + r][26 + c] = dark ? 1 : 0;
+          res[26 + r][26 + c] = true;
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < N - 8; i++) {
+        if (!res[6][i]) { m[6][i] = i % 2 === 0 ? 1 : 0; res[6][i] = true; }
+        if (!res[i][6]) { m[i][6] = i % 2 === 0 ? 1 : 0; res[i][6] = true; }
+      }
+
+      // Reserve format info + dark module
+      for (let i = 0; i < 9; i++) {
+        if (i !== 6) { res[8][i] = true; res[i][8] = true; }
+      }
+      for (let i = N - 8; i < N; i++) { res[8][i] = true; res[i][8] = true; }
+      m[N - 8][8] = 1; res[N - 8][8] = true;
+
+      // Encode payload (Byte mode, max 78 bytes for V4-L)
+      const bytes = Array.from(new TextEncoder().encode(text)).slice(0, 78);
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      bytes.forEach(b => pushBits(b, 8));
+      for (let i = 0; i < 4 && bits.length < 640; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const padBytes = [0xEC, 0x11];
+      let pi = 0;
+      while (bits.length < 640) { pushBits(padBytes[pi % 2], 8); pi++; }
+
+      const data = [];
+      for (let i = 0; i < 640; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        data.push(b);
+      }
+
+      // GF(256) Reed-Solomon for 20 ECC bytes
+      const exp = new Uint8Array(512), log = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        exp[i] = x; log[x] = i;
+        x = (x << 1) ^ (x & 0x80 ? 0x11D : 0);
+      }
+      for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]];
+
+      let gen = [1];
+      for (let i = 0; i < 20; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], exp[i]);
+        }
+        gen = next;
+      }
+
+      const ecc = new Array(20).fill(0);
+      for (let i = 0; i < data.length; i++) {
+        const factor = data[i] ^ ecc[0];
+        ecc.shift();
+        ecc.push(0);
+        if (factor !== 0) {
+          for (let j = 0; j < 20; j++) ecc[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+
+      const fullBits = [];
+      data.concat(ecc).forEach(b => pushBits(b, 8));
+
+      // Place data bits (zigzag upward/downward) + Mask 0 ((r + c) % 2 === 0)
+      let bitIdx = 0;
+      let up = true;
+      for (let col = N - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < N; step++) {
+          const r = up ? N - 1 - step : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!res[r][c]) {
+              const bit = bitIdx < fullBits.length ? fullBits[bitIdx++] : 0;
+              m[r][c] = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Format info for ECC L (01) + Mask 0 (000) -> 111011111000100
+      const fmt = "111011111000100";
+      const fmtCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const fmtCoords2 = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
+      for (let i = 0; i < 15; i++) {
+        const v = fmt[i] === "1" ? 1 : 0;
+        m[fmtCoords1[i][0]][fmtCoords1[i][1]] = v;
+        m[fmtCoords2[i][0]][fmtCoords2[i][1]] = v;
+      }
+
+      let rects = "";
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (m[r][c] === 1) rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#0F172A"/>`;
+        }
+      }
+      return `<svg width="108" height="108" viewBox="0 0 ${N + 4} ${N + 4}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Offline QR Pass"><rect width="${N + 4}" height="${N + 4}" fill="#FFFFFF"/>${rects}</svg><div class="qr-caption">OFFLINE QR PASS</div>`;
+    }
+
+    function saveOfflinePass(passData) {
+      try {
+        localStorage.setItem("nalam_last_pass", JSON.stringify(passData));
+      } catch (_) {}
+    }
+
+    function clearOfflinePass() {
+      try {
+        localStorage.removeItem("nalam_last_pass");
+      } catch (_) {}
+    }
+
+    function renderPassCard(passData) {
+      const fullSlot = `${passData.date} ${passData.slot_time}`;
+      const qrPayload = `NALAM|${passData.booking_id}|${passData.phc_name}|${fullSlot}|${passData.symptom_or_reason}|${passData.session_id}`;
+      state.last_qr_payload = qrPayload;
+
+      document.getElementById("passHeading").textContent = passData.checkedIn
+        ? "✓ Checked In at PHC Desk"
+        : "✓ Appointment Confirmed";
+      document.getElementById("passToken").textContent = passData.booking_id;
+      document.getElementById("passDetails").innerHTML = `<strong>${passData.phc_name}</strong> • ${fullSlot} • ${passData.symptom_or_reason}`;
+      document.getElementById("smsReceipt").innerHTML = `<strong>SMS &amp; Voice Slip Sent (Basic Phone Ready):</strong> Nalam PHC: ${passData.booking_id} | ${passData.phc_name} | ${fullSlot}`;
+      document.getElementById("qrBox").innerHTML = generateQrSvg(qrPayload);
+      document.getElementById("passCard").classList.add("active");
+    }
+
+    function simulateDeskScan() {
+      if (!state.booking_id) return;
+      state.status = "CHECKED_IN";
+      const passData = {
+        booking_id: state.booking_id,
+        phc_name: state.phc_name,
+        date: state.date,
+        slot_time: state.slot_time,
+        symptom_or_reason: state.symptom_or_reason,
+        session_id: state.session_id,
+        checkedIn: true
+      };
+      renderPassCard(passData);
+      saveOfflinePass(passData);
+      updateSummary();
+
+      const msg = state.lang === "ta-IN"
+        ? `PHC வரவேற்பு மேசையில் QR ஸ்கேன் செய்யப்பட்டது (${state.booking_id}). வருகை பதிவு செய்யப்பட்டது.`
+        : `QR Pass scanned at ${state.phc_name} desk (${state.booking_id}). Patient marked CHECKED_IN offline.`;
+      addMessage(msg, "assistant");
+      speakText(msg);
+    }
+
+    const EMERGENCY_RULES = [
+      { category: "Cardiac / Chest Pain", words: ["chest pain", "nenju vali", "நெஞ்சு வலி", "सीने में दर्द", "ఛాతీ నొప్పి", "നെഞ്ചുവേദന", "ಎದೆ ನೋವು"] },
+      { category: "Respiratory Distress", words: ["breathing trouble", "breathing", "moochu", "மூச்சு", "सांस", "శ్వాస", "ശ്വാസംമുട്ടൽ", "ಉಸಿರಾಟ"] },
+      { category: "Snakebite / Rural Trauma", words: ["snake bite", "snakebite", "pambu", "பாம்பு", "सांप", "పాము", "പാമ്പ്", "ಹಾವು"] },
+      { category: "Heavy Bleeding", words: ["heavy bleeding", "bleeding", "ரத்தம்", "raththam", "खून", "రక్తస్రావం", "രക്തസ്രാവം", "ರಕ್ತಸ್ರಾವ"] },
+      { category: "Seizure / Fainting", words: ["fainting", "unconscious", "seizure", "mayakkam", "valippu", "மயக்கம்", "வலிப்பு", "बेहोश", "మూర్ఛ", "ബോധക്ഷയം", "ಮೂರ್ಛೆ"] },
+      { category: "Maternal Emergency", words: ["labour pain", "labor pain", "prasava vali", "பிரசவ வலி"] }
+    ];
+
+    function triageEmergency(text) {
+      const lower = text.toLowerCase();
+      for (const rule of EMERGENCY_RULES) {
+        const hit = rule.words.find(w => lower.includes(w));
+        if (hit) return { matched: true, category: rule.category, keyword: hit };
+      }
+      return { matched: false, category: "", keyword: "" };
+    }
+
+    function parseDay(lower) {
+      if (lower.includes("today") || lower.includes("இன்று") || lower.includes("இன்னைக்கு") || lower.includes("innaikku") || lower.includes("आज") || lower.includes("ఈ రోజు") || lower.includes("ഇന്ന്") || lower.includes("ಇಂದು")) {
+        return "Today";
+      }
+      if (lower.includes("tomorrow") || lower.includes("நாளை") || lower.includes("naalai") || lower.includes("कल") || lower.includes("రేపు") || lower.includes("നാളെ") || lower.includes("ನಾಳೆ")) {
+        return "Tomorrow";
+      }
+      return "";
+    }
+
+    function parseSymptom(lower) {
+      if (lower.includes("fever") || lower.includes("காய்ச்சல்") || lower.includes("kaaychal") || lower.includes("बुखार") || lower.includes("జ్వరం") || lower.includes("പനി") || lower.includes("ಜ್ವರ")) {
+        return "Fever";
+      }
+      if (lower.includes("bp") || lower.includes("pressure") || lower.includes("பிபி")) {
+        return "BP Checkup";
+      }
+      if (lower.includes("sugar") || lower.includes("diabetes") || lower.includes("சுகர்")) {
+        return "Sugar Checkup";
+      }
+      if (lower.includes("tablet") || lower.includes("மாத்திரை") || lower.includes("checkup")) {
+        return "Tablet / General Checkup";
+      }
+      return "";
+    }
+
+    function parseWindow(lower) {
+      if (lower.includes("morning") || lower.includes("காலை") || lower.includes("kaalai") || lower.includes("सुबह") || lower.includes("ఉదయం") || lower.includes("രാവിലെ") || lower.includes("ಬೆಳಿಗ್ಗೆ") || lower.includes("09:") || lower.includes("9:") || lower.includes("10:") || lower.includes("11:")) {
+        return "Morning";
+      }
+      if (lower.includes("evening") || lower.includes("மாலை") || lower.includes("maalai") || lower.includes("शाम") || lower.includes("సాయంత్రం") || lower.includes("വൈകുന്നേരം") || lower.includes("ಸಂಜೆ") || lower.includes("01:") || lower.includes("1:") || lower.includes("03:") || lower.includes("3:") || lower.includes("04:") || lower.includes("4:")) {
+        return "Evening";
+      }
+      return "";
+    }
+
+    function parsePhc(lower) {
+      if (lower.includes("watrap") || lower.includes("வத்திராயிருப்பு")) return "Watrap PHC";
+      if (lower.includes("srivilliputtur") || lower.includes("ஸ்ரீவில்லிபுத்தூர்")) return "Srivilliputtur Rural PHC";
+      if (lower.includes("kariapatti") || lower.includes("காரியாபட்டி")) return "Kariapatti PHC";
+      if (lower.includes("pudupatti") || lower.includes("புதுப்பட்டி")) return "M. Pudupatti PHC";
+      return "";
+    }
+
+    function parseExactTime(lower) {
+      const timeMatch = lower.match(/\b(0?[1-9]|1[0-2]):([0-5]\d)(?:\s*(am|pm))?\b/);
+      if (!timeMatch) return "";
+      const hh = timeMatch[1].padStart(2, "0");
+      const mm = timeMatch[2];
+      const meridiem = timeMatch[3] ? timeMatch[3].toUpperCase() : "";
+      return meridiem ? `${hh}:${mm} ${meridiem}` : `${hh}:${mm}`;
+    }
+
+    function findBestSlot(phcName, requestedDate, requestedWindow, requestedExactTime = "") {
+      const phcObj = state.phcs.find(p => p.name === phcName) || state.phcs[0];
+      const slotWindow = (s) => (s.includes("AM") ? "Morning" : "Evening");
+      const openSlots = phcObj.slots.filter(s => !phcObj.booked.includes(s));
+      const targetWin = requestedWindow || "Morning";
+
+      // 0. Exact requested slot time if open
+      if (requestedExactTime) {
+        const exactTimeMatch = openSlots.find(s =>
+          s === requestedExactTime || s.startsWith(requestedExactTime)
+        );
+        if (exactTimeMatch) {
+          return { date: requestedDate || "Tomorrow", slot: exactTimeMatch, noteTa: "", noteEn: "" };
+        }
+      }
+
+      // 1. Exact time window on requested day
+      const exactMatch = openSlots.find(s => slotWindow(s) === targetWin);
+      if (exactMatch) {
+        const requestedBooked = requestedExactTime && phcObj.booked.some(s => s.startsWith(requestedExactTime));
+        return {
+          date: requestedDate || "Tomorrow",
+          slot: exactMatch,
+          noteTa: requestedBooked ? `நீங்கள் கேட்ட ${requestedExactTime} நேரம் நிரம்பிவிட்டது; அதே நேரப்பகுதியில் உள்ள இடம்: ` : "",
+          noteEn: requestedBooked ? `Requested ${requestedExactTime} is already booked; offering next open slot: ` : ""
+        };
+      }
+
+      // 2. Nearest slot on the same day
+      const sameDayAlt = openSlots[0];
+      if (sameDayAlt) {
+        return {
+          date: requestedDate || "Tomorrow",
+          slot: sameDayAlt,
+          noteTa: "நீங்கள் கேட்ட நேரத்தில் இடம் இல்லை; அதே நாளில் அருகிலுள்ள நேரம்: ",
+          noteEn: `Requested ${targetWin} window is full; offering nearest slot on ${requestedDate || "Tomorrow"}: `
+        };
+      }
+
+      // 3. Fallback to next day
+      const nextDay = requestedDate === "Today" ? "Tomorrow" : "Day After Tomorrow";
+      return {
+        date: nextDay,
+        slot: phcObj.slots[0],
+        noteTa: "அந்த நாளில் இடங்கள் முடிந்துவிட்டதால் அடுத்த நாளுக்கு மாற்றப்பட்டுள்ளது: ",
+        noteEn: `All slots full on ${requestedDate || "Today"}; moved to next day: `
+      };
+    }
+
+    function handleUnclearInput(snippet) {
+      state.retry_count += 1;
+      setVoiceState("ERROR_RETRY");
+      updateSummary();
+
+      if (state.retry_count >= 2) {
+        state.status = "STAFF_DESK_QUEUE";
+        state.staffQueue.unshift({
+          id: "DESK-" + (200 + state.staffQueue.length + 1),
+          snippet,
+          phc: state.phc_name,
+          retries: state.retry_count,
+          resolved: false,
+          token: ""
+        });
+        renderStaffQueue();
+        updateSummary();
+
+        const deskMsg = state.lang === "ta-IN"
+          ? `இரண்டு முறை தெளிவாகக் கேட்காததால் உங்கள் கோரிக்கை பணியாளர் முன்பதிவு வரிசைக்கு மாற்றப்பட்டுள்ளது (retry_count: ${state.retry_count}).`
+          : `After two failed attempts (retry_count: ${state.retry_count}), your request has been routed to the Staff Booking Desk queue.`;
+        addMessage(deskMsg, "warn");
+        speakText(deskMsg);
+        return;
+      }
+
+      const retryMsg = state.lang === "ta-IN"
+        ? "சத்தம் அதிகமாக உள்ளது. சற்று அமைதியான இடத்திற்குச் செல்லவும் அல்லது மைக்கிற்கு அருகில் பேசவும்; அதே கட்டத்தை மீண்டும் முயற்சிப்போம்."
+        : "There is too much background noise. Please move somewhere quieter or speak closer to the mic and try this step again.";
+      addMessage(retryMsg, "warn");
+      speakText(retryMsg);
+    }
+
+    function processTurn(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      document.getElementById("userInput").value = "";
+      setVoiceState("PROCESSING");
+
+      // PRIORITY-0 EMERGENCY 108 CHECK (BEFORE ANY BOOKING LOGIC)
+      const triage = triageEmergency(text);
+      if (triage.matched || state.emergency_flag) {
+        state.emergency_flag = true;
+        state.status = "EMERGENCY_108";
+        if (triage.matched) {
+          state.emergency_trigger = `${triage.category} ("${triage.keyword}")`;
+        }
+        document.getElementById("emgTriggerTag").textContent = state.emergency_trigger
+          ? `TRIGGER DETECTED: ${state.emergency_trigger}`
+          : "TRIGGER DETECTED: Priority-0 Emergency";
+        document.getElementById("emergencyBanner").classList.add("active");
+        setVoiceState("EMERGENCY");
+        updateSummary();
+
+        const emgMsg = state.lang === "ta-IN"
+          ? `அவசர எச்சரிக்கை (${state.emergency_trigger || "Emergency"}): முன்பதிவு நிறுத்தப்பட்டது. உடனடியாக 108 அழைத்து அருகிலுள்ள மருத்துவமனைக்குச் செல்லவும்! (புதிய சாதாரண முன்பதிவுக்கு Reset அழுத்தவும்.)`
+          : `EMERGENCY ALERT (${state.emergency_trigger || "Emergency"}): Routine booking stopped. Call 108 immediately and visit the nearest health facility! (Press Reset to start a new routine session.)`;
+        addMessage(emgMsg, "danger");
+        speakText(emgMsg);
+        return;
+      }
+
+      const lower = text.toLowerCase();
+
+      // Noise / Low-Confidence / Unclear Input Handling + 2-Strike Fallback
+      const isNoise = lower.includes("noise") || lower.includes("சத்தம்") || lower.includes("[unclear]");
+      const isLowConfidence = text.length < 3 || lower.includes("unclear");
+
+      if (isNoise || isLowConfidence) {
+        handleUnclearInput(text);
+        return;
+      }
+
+      // Reset retry count on clear speech
+      state.retry_count = 0;
+
+      // Cancel Booking Command
+      if (lower.includes("cancel") || lower.includes("ரத்து")) {
+        releaseBookedSlot();
+        clearOfflinePass();
+        state.status = "CANCELLED";
+        state.turn = 1;
+        state.slot_time = "";
+        state.booking_id = "";
+        document.getElementById("passCard").classList.remove("active");
+        setVoiceState("READY");
+        updateSteps();
+        updateSummary();
+
+        const cancelMsg = state.lang === "ta-IN"
+          ? "உங்கள் முன்பதிவு ரத்து செய்யப்பட்டது. புதிய நேரம் வேண்டுமா? உங்கள் உடல்நலத் தேவை மற்றும் நாளைச் சொல்லுங்கள்."
+          : "Your appointment has been cancelled. Would you like to book another slot? Please share your health need and preferred day.";
+        addMessage(cancelMsg, "assistant");
+        speakText(cancelMsg);
+        return;
+      }
+
+      // Post-confirmation guard: allow change/reschedule, otherwise prevent duplicate token minting
+      if (state.status === "CONFIRMED") {
+        const wantsReschedule = lower.includes("change") || lower.includes("reschedule") || lower.includes("மாற்று") || lower.includes("வேறு") || parsePhc(lower) || parseWindow(lower) || parseExactTime(lower);
+        if (wantsReschedule) {
+          releaseBookedSlot();
+          state.booking_id = "";
+          state.turn = 3;
+          state.status = "PENDING_CONFIRMATION";
+          document.getElementById("passCard").classList.remove("active");
+        } else {
+          setVoiceState("READY");
+          const doneMsg = state.lang === "ta-IN"
+            ? `உங்கள் முன்பதிவு (${state.booking_id}) ஏற்கனவே உறுதியாகிவிட்டது. நேரம் மாற்ற 'Change Time' அல்லது புதிய முன்பதிவுக்கு 'Reset' அழுத்தவும்.`
+            : `Your appointment (${state.booking_id}) is already confirmed. Use 'Change Time' to reschedule or 'Reset' to start a new booking.`;
+          addMessage(doneMsg, "assistant");
+          speakText(doneMsg);
+          return;
+        }
+      }
+
+      // TURN 1: Need & Day
+      if (state.turn === 1) {
+        const sym = parseSymptom(lower);
+        const day = parseDay(lower);
+        if (sym) state.symptom_or_reason = sym;
+        if (day) state.date = day;
+
+        if (!state.symptom_or_reason && !state.date) {
+          state.symptom_or_reason = "General Checkup";
+          state.date = "Tomorrow";
+        } else if (!state.symptom_or_reason) {
+          updateSummary();
+          setVoiceState("READY");
+          const askSym = state.lang === "ta-IN"
+            ? `நாள் (${state.date}) குறித்துக் கொண்டேன். உங்களுக்கு என்ன உடல்நலப் பிரச்சனை (காய்ச்சல், BP, sugar, மாத்திரை) என்று சொல்லுங்கள்.`
+            : `Noted ${state.date}. What symptom or health reason (fever, BP, sugar, tablet) do you need to see the doctor for?`;
+          addMessage(askSym, "assistant");
+          speakText(askSym);
+          return;
+        } else if (!state.date) {
+          updateSummary();
+          setVoiceState("READY");
+          const askDay = state.lang === "ta-IN"
+            ? `${state.symptom_or_reason} குறித்துக் கொண்டேன். இன்று (today) வர வேண்டுமா அல்லது நாளை (tomorrow) வர வேண்டுமா?`
+            : `Noted ${state.symptom_or_reason}. Would you like to visit today or tomorrow?`;
+          addMessage(askDay, "assistant");
+          speakText(askDay);
+          return;
+        }
+
+        state.turn = 2;
+        state.status = "SLOT_SELECTION";
+        updateSteps();
+        updateSummary();
+
+        const t1Reply = state.lang === "ta-IN"
+          ? `வணக்கம்! ${state.symptom_or_reason} மற்றும் ${state.date} குறித்துக் கொண்டேன். எந்த விருதுநகர் PHC (M. Pudupatti, Watrap, Srivilliputtur Rural, Kariapatti) மற்றும் காலை அல்லது மாலை நேரம் வேண்டும்?`
+          : `Greeting! Captured ${state.symptom_or_reason} for ${state.date}. Which Virudhunagar PHC (M. Pudupatti, Watrap, Srivilliputtur Rural, Kariapatti) and morning or evening window works best?`;
+        addMessage(t1Reply, "assistant");
+        speakText(t1Reply);
+        return;
+      }
+
+      // TURN 2: Clinic & Time Window (with exact slot match + nearest same-day / next-day fallback)
+      if (state.turn === 2) {
+        const pickedPhc = parsePhc(lower) || state.phc_name || "M. Pudupatti PHC";
+        const pickedExact = parseExactTime(lower);
+        const pickedWin = parseWindow(lower) || (pickedExact && (pickedExact.includes("09:") || pickedExact.includes("10:") || pickedExact.includes("11:")) ? "Morning" : "Morning");
+        const pickedDay = parseDay(lower) || state.date || "Tomorrow";
+
+        state.phc_name = pickedPhc;
+        state.time_window = pickedWin;
+
+        const match = findBestSlot(pickedPhc, pickedDay, pickedWin, pickedExact);
+        state.date = match.date;
+        state.slot_time = match.slot;
+        state.time_window = match.slot.includes("AM") ? "Morning" : "Evening";
+        state.turn = 3;
+        state.status = "PENDING_CONFIRMATION";
+        updateSteps();
+        updateSummary();
+        setVoiceState("CONFIRMING");
+
+        const t2Reply = state.lang === "ta-IN"
+          ? `${match.noteTa}${state.phc_name}-இல் ${state.date} ${state.slot_time} slot உள்ளது. இதை confirm செய்யலாமா?`
+          : `${match.noteEn}${state.phc_name} has a slot on ${state.date} at ${state.slot_time}. Shall I confirm this appointment?`;
+        addMessage(t2Reply, "assistant");
+        speakText(t2Reply);
+        return;
+      }
+
+      // TURN 3: Confirmation or Slot Change
+      if (state.turn === 3) {
+        const isConfirm = lower.includes("confirm") || lower.includes("yes") || lower.includes("ஆமா") || lower.includes("சரி") || lower.includes("ok") || lower.includes("हाँ") || lower.includes("అవును") || lower.includes("അതെ") || lower.includes("ಹೌದು");
+        const pickedExact = parseExactTime(lower);
+        const wantsChange = lower.includes("change") || lower.includes("reschedule") || lower.includes("மாற்று") || lower.includes("வேறு") || parsePhc(lower) || parseWindow(lower) || pickedExact;
+
+        if (wantsChange && !isConfirm) {
+          const pickedPhc = parsePhc(lower) || state.phc_name;
+          const pickedWin = parseWindow(lower) || (state.time_window === "Morning" ? "Evening" : "Morning");
+          const pickedDay = parseDay(lower) || state.date || "Tomorrow";
+          const match = findBestSlot(pickedPhc, pickedDay, pickedWin, pickedExact);
+
+          state.phc_name = pickedPhc;
+          state.date = match.date;
+          state.time_window = match.slot.includes("AM") ? "Morning" : "Evening";
+          state.slot_time = match.slot;
+          updateSteps();
+          updateSummary();
+          setVoiceState("CONFIRMING");
+
+          const chgMsg = state.lang === "ta-IN"
+            ? `${match.noteTa}நேரம் மாற்றப்பட்டது: ${state.phc_name}-இல் ${state.date} ${state.slot_time}. இப்போது confirm செய்யலாமா?`
+            : `${match.noteEn}Updated slot to ${state.date} ${state.slot_time} at ${state.phc_name}. Shall I confirm now?`;
+          addMessage(chgMsg, "assistant");
+          speakText(chgMsg);
+          return;
+        }
+
+        const token = `VR-${bookingCounter++}`;
+        state.booking_id = token;
+        state.status = "CONFIRMED";
+
+        const phcObj = state.phcs.find(p => p.name === state.phc_name);
+        if (phcObj && !phcObj.booked.includes(state.slot_time)) {
+          phcObj.booked.push(state.slot_time);
+        }
+
+        renderPhcSlots();
+        updateSteps();
+        updateSummary();
+        setVoiceState("READY");
+
+        const fullSlot = `${state.date} ${state.slot_time}`;
+        const t3Reply = state.lang === "ta-IN"
+          ? `உங்கள் முன்பதிவு உறுதியானது! ${fullSlot} நேரத்தில் ${state.phc_name}-க்கு வரவும். உங்கள் பதிவு எண் ${token}.`
+          : `Confirmed! Please visit ${state.phc_name} on ${fullSlot}. Your booking reference is ${token}.`;
+        addMessage(t3Reply, "assistant");
+        speakText(t3Reply);
+
+        const passData = {
+          booking_id: token,
+          phc_name: state.phc_name,
+          date: state.date,
+          slot_time: state.slot_time,
+          symptom_or_reason: state.symptom_or_reason,
+          session_id: state.session_id,
+          checkedIn: false
+        };
+        renderPassCard(passData);
+        saveOfflinePass(passData);
+      }
+    }
+
+    function handleUserSubmit() {
+      const val = document.getElementById("userInput").value;
+      processTurn(val);
+    }
+
+    function triggerReschedule() {
+      releaseBookedSlot();
+      state.booking_id = "";
+      state.turn = 3;
+      state.status = "PENDING_CONFIRMATION";
+      document.getElementById("passCard").classList.remove("active");
+      setVoiceState("CONFIRMING");
+      const msg = state.lang === "ta-IN"
+        ? "புதிய நேரம் அல்லது PHC பெயரைச் சொல்லுங்கள் (எ.கா. மாலை 04:00 PM அல்லது Watrap PHC)."
+        : "Say a new time window or PHC name (for example, evening 04:00 PM or Watrap PHC).";
+      addMessage(msg, "assistant");
+      speakText(msg);
+      updateSteps();
+      updateSummary();
+    }
+
+    function triggerCancel() {
+      processTurn("cancel");
+    }
+
+    function printSlip() {
+      window.print();
+    }
+
+    function toggleMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        setVoiceState("ERROR_RETRY");
+        addMessage("Browser SpeechRecognition unavailable here — use the text input or 1-click simulation chips below.", "warn");
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = state.lang;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        document.getElementById("micBtn").classList.add("listening");
+        setVoiceState("LISTENING");
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        processTurn(transcript);
+      };
+
+      recognition.onerror = () => {
+        handleUnclearInput("[mic audio unclear]");
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        document.getElementById("micBtn").classList.remove("listening");
+        if (!state.emergency_flag && state.status !== "PENDING_CONFIRMATION" && state.retry_count === 0) {
+          setVoiceState("READY");
+        }
+      };
+
+      recognition.start();
+    }
+
+    function resetSession(clearSaved = true) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (clearSaved) clearOfflinePass();
+      sessionCounter += 1;
+      const selectEl = document.getElementById("langSelect");
+      const currentLang = selectEl ? selectEl.value : "en-IN";
+
+      state.session_id = `SES-${sessionCounter}`;
+      state.lang = currentLang;
+      state.turn = 1;
+      state.retry_count = 0;
+      state.emergency_flag = false;
+      state.emergency_trigger = "";
+      state.symptom_or_reason = "";
+      state.date = "";
+      state.time_window = "";
+      state.phc_name = "M. Pudupatti PHC";
+      state.slot_time = "";
+      state.booking_id = "";
+      state.status = "IDLE";
+      state.phcs = JSON.parse(JSON.stringify(INITIAL_PHCS));
+
+      document.getElementById("emgTriggerTag").textContent = "";
+      document.getElementById("emergencyBanner").classList.remove("active");
+      document.getElementById("passCard").classList.remove("active");
+
+      renderPhcSlots();
+      renderStaffQueue();
+      updateSteps();
+      updateSummary();
+      handleLanguageChange();
+    }
+
+    function toggleHighContrast() {
+      document.body.classList.toggle("high-contrast");
+    }
+
+    function getMedReminders() {
+      try {
+        const raw = localStorage.getItem("nalam_med_reminders");
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return ["BP Tablet — Morning 08:00 AM", "PHC Follow-up — After 3 Days"];
+    }
+
+    function saveMedReminders(list) {
+      try {
+        localStorage.setItem("nalam_med_reminders", JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function renderReminders() {
+      const container = document.getElementById("medReminderList");
+      if (!container) return;
+      const list = getMedReminders();
+      if (list.length === 0) {
+        container.innerHTML = `<p style="font-size: 13px; color: var(--text-muted);">No reminders added yet.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((item, idx) => `
+        <div class="reminder-row">
+          <span>${item}</span>
+          <span style="display:flex;gap:6px;">
+            <button type="button" class="replay-btn" onclick="speakText('${item.replace(/'/g, "\\'")}')">🔊</button>
+            <button type="button" class="replay-btn" onclick="deleteMedReminder(${idx})">✕</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function addMedReminder() {
+      const input = document.getElementById("medInput");
+      const val = input.value.trim();
+      if (!val) return;
+      const list = getMedReminders();
+      list.unshift(val);
+      saveMedReminders(list);
+      input.value = "";
+      renderReminders();
+    }
+
+    function deleteMedReminder(idx) {
+      const list = getMedReminders();
+      list.splice(idx, 1);
+      saveMedReminders(list);
+      renderReminders();
+    }
+
+    function initApp() {
+      resetSession(false);
+      renderReminders();
+      try {
+        const saved = localStorage.getItem("nalam_last_pass");
+        if (saved) {
+          const passData = JSON.parse(saved);
+          if (passData && passData.booking_id) {
+            state.booking_id = passData.booking_id;
+            state.phc_name = passData.phc_name;
+            state.date = passData.date;
+            state.slot_time = passData.slot_time;
+            state.symptom_or_reason = passData.symptom_or_reason;
+            state.status = passData.checkedIn ? "CHECKED_IN" : "CONFIRMED";
+            state.turn = 3;
+            const phcObj = state.phcs.find(p => p.name === state.phc_name);
+            if (phcObj && !phcObj.booked.includes(state.slot_time)) {
+              phcObj.booked.push(state.slot_time);
+            }
+            renderPhcSlots();
+            renderPassCard(passData);
+            updateSteps();
+            updateSummary();
+          }
+        }
+      } catch (_) {}
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
